@@ -3,9 +3,14 @@ name: Android CI & Release Build
 on:
   push:
     branches: [main]
+    tags:
+      - 'v*'
   pull_request:
     branches: [main]
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -41,10 +46,30 @@ jobs:
       - name: Build Android APK
         run: flutter build apk --release
 
+      - name: Prepare release asset names
+        run: |
+          mkdir -p release_assets
+          TAG="${GITHUB_REF_NAME:-latest}"
+          cp build/app/outputs/flutter-apk/app-release.apk "release_assets/TaqaFit-${TAG}.apk"
+          cp build/app/outputs/bundle/release/app-release.aab "release_assets/TaqaFit-${TAG}.aab"
+          cp play_store/icon_512.png "release_assets/icon_512.png"
+
       - name: Upload build artifacts
         uses: actions/upload-artifact@v4
         with:
           name: taqafit-android-release
-          path: |
-            build/app/outputs/bundle/release/app-release.aab
-            build/app/outputs/flutter-apk/app-release.apk
+          path: release_assets/*
+
+      - name: Publish GitHub Release on version tags
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "${GITHUB_REF_NAME}" release_assets/* \
+            --title "طاقة فت (TaqaFit) ${GITHUB_REF_NAME}" \
+            --notes "الإصدار ${GITHUB_REF_NAME} من تطبيق **طاقة فت (TaqaFit)** للأندرويد باللغة العربية (RTL) — حاسبة السعرات الحرارية والماكروز، سجل الأكلات العربية والجزائرية، كمال الأجسام، والجري والمشي (يعمل بدون إنترنت عبر SQLite).
+
+          ### الملفات المرفقة
+          - \`TaqaFit-${GITHUB_REF_NAME}.apk\`: للتثبيت والتجربة المباشرة على هاتف أندرويد.
+          - \`TaqaFit-${GITHUB_REF_NAME}.aab\`: حزمة App Bundle (قبل الرفع النهائي على Google Play Console، أنشئ مفتاح التوقيع الخاص بك عبر \`scripts/generate_keystore.sh\` وأعد بناء الحزمة الموقّعة).
+          - \`icon_512.png\`: أيقونة المتجر بدقة 512×512."
