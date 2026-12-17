@@ -1,0 +1,3 @@
+-keep class io.flutter.** { *; }
+-keep class com.tekartik.sqflite.** { *; }
+-dontwarn com.google.android.play.core.**
