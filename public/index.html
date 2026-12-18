@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <base href="/">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="طاقة فت (TaqaFit) — حاسبة السعرات الحرارية والماكروز، سجل الأكلات العربية والجزائرية، كمال الأجسام، والجري والمشي.">
+  <meta name="theme-color" content="#090D16">
+
+  <!-- iOS / PWA meta tags & icons -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="طاقة فت">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon.png"/>
+
+  <title>طاقة فت — حاسبة السعرات والرياضة</title>
+  <link rel="manifest" href="manifest.json">
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #090D16;
+      color: #F8FAFC;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Arabic", sans-serif;
+      height: 100%;
+    }
+    .taqa-loader {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      background: #090D16;
+    }
+    .taqa-loader img {
+      width: 78px;
+      height: 78px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(16, 185, 129, 0.25);
+    }
+    .taqa-loader span {
+      font-size: 16px;
+      font-weight: 700;
+      color: #10B981;
+    }
+  </style>
+</head>
+<body>
+  <div class="taqa-loader" id="loading">
+    <img src="icons/Icon-192.png" alt="طاقة فت" />
+    <span>جاري تحميل طاقة فت...</span>
+  </div>
+  <script>
+    window.addEventListener('flutter-first-frame', function () {
+      var el = document.getElementById('loading');
+      if (el) el.remove();
+    });
+  </script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>

@@ -1,11 +1,11 @@
 {
-    "name": "taqafit",
-    "short_name": "taqafit",
+    "name": "طاقة فت — TaqaFit",
+    "short_name": "طاقة فت",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#090D16",
+    "theme_color": "#090D16",
+    "description": "حاسبة السعرات الحرارية والماكروز، سجل الأكلات العربية والجزائرية، كمال الأجسام، والجري والمشي.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
